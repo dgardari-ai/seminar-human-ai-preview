@@ -1,0 +1,224 @@
+@font-face {
+  font-family: PT;
+  src: url(fonts/font-22.woff2);
+  unicode-range: U+0400-045F,U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: PT;
+  src: url(fonts/font-24.woff2);
+  unicode-range: U+0000-00FF,U+2000-206F,U+2190-21FF;
+  font-display: swap;
+}
+:root {
+  --graphite: #262626;
+  --slate: #3c4461;
+  --line: rgb(60 68 97 / 28%);
+  --top: max(env(safe-area-inset-top), var(--safe-top, 0px));
+  --bottom: max(env(safe-area-inset-bottom), var(--safe-bottom, 0px));
+  --type: "American Typewriter", PT, Georgia, serif;
+  scroll-padding-block: calc(var(--top) + 18px) calc(var(--bottom) + 18px);
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  padding: var(--top) max(env(safe-area-inset-right), var(--safe-right, 0px))
+    var(--bottom) max(env(safe-area-inset-left), var(--safe-left, 0px));
+  background: white;
+  color: var(--graphite);
+  accent-color: var(--slate);
+  font: clamp(17px, 1.55vw, 20px)/1.44 var(--type);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important }
+h1,h2,h3,p,fieldset { margin: 0 }
+h2,h3 { color: var(--slate); font-weight: normal; line-height: 1.15; text-wrap: balance }
+h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -.04em }
+h3 { font-size: clamp(22px, 2.4vw, 29px); letter-spacing: -.025em }
+p { text-wrap: pretty }
+button,input,textarea { font: inherit; color: inherit }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+button { padding: 0; border: 0; background: none }
+button,summary,label:has(input),input[type=radio] { cursor: pointer }
+a,button,summary,input { touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--slate); outline-offset: 4px }
+::selection { background: var(--slate); color: white }
+.sr,.skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus { position: fixed; top: var(--top); left: 10px; padding: 12px; background: white; z-index: 3 }
+.wrap,.cover { width: min(100%, 560px); margin-inline: auto }
+.wrap,.invitation { padding-inline: 8.3% }
+.intro p,.answer p,.question,.authors p { text-wrap: pretty }
+
+/* The author positions the layers in one 255.369 pt wide field. */
+.cover { --poster-units: 255.369; --poster-depth: 434 }
+.poster { position: relative; aspect-ratio: var(--poster-units) / var(--poster-depth) }
+.canvas { position: absolute; inset: 0 0 auto; aspect-ratio: 1; container-type: inline-size }
+.canvas > * {
+  position: absolute;
+  left: calc(100% * var(--x) / var(--poster-units));
+  top: calc(100% * var(--y) / var(--poster-units));
+  width: calc(100% * var(--w) / var(--poster-units));
+  height: auto;
+}
+.canvas img { display: block }
+.canvas a img,.stamp img,h1 img { width: 100%; height: auto }
+.stamp { --x: 87; --y: 35.2; --w: 87.6 }
+.canvas .label { --x: 21.3; --y: 397.5; --w: 212.77; border-radius: 999px }
+.label::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: max(100%, 46px); height: max(100%, 46px); transform: translate(-50%, -50%);
+}
+.new-date {
+  display: grid; place-items: center; aspect-ratio: 87.6 / 29.6;
+  border: .59cqw solid var(--slate); border-radius: 999px;
+  color: var(--slate); font: bold 7cqw/1 Arial,sans-serif;
+}
+.canvas h1 { --x: 0; --y: 76; --w: var(--poster-units) }
+.canvas .denis { --x: 30.363; --y: 156.776; --w: 100.370; transform: scaleX(-1) }
+.canvas .ivan { --x: 103.803; --y: 190.187; --w: 121.199 }
+.invitation { text-align: center; padding-top: clamp(32px, 10vw, 55px) }
+.names { display: inline-block; font-size: clamp(19px, 5vw, 26px); text-decoration: none; letter-spacing: -.03em; text-wrap: balance }
+.where { margin-top: .5em; color: var(--slate) }
+.intro { margin: 30px auto 0; max-width: 39ch; text-align: left }
+.intro p:first-child { font-size: 1.28em; line-height: 1.2; letter-spacing: -.025em }
+.intro p + p { margin-top: .85em }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px }
+.pill {
+  display: inline-flex; min-height: 46px; padding: 9px 22px;
+  align-items: center; justify-content: center; text-align: center;
+  border: 2px solid var(--slate); border-radius: 50px;
+  background: white; color: var(--slate); text-decoration: none; line-height: 1.2;
+}
+.actions .pill { flex: 1 1 185px }
+.filled { color: white; background: var(--graphite); border-color: var(--graphite) }
+.block,.video { margin-top: clamp(60px, 8vw, 96px) }
+.block>h2,.video>h2 { margin-bottom: .85em }
+.parts { border-top: 1px solid var(--line) }
+details { border-bottom: 1px solid var(--line) }
+summary {
+  position: relative; list-style: none; padding: 26px 40px 24px 0;
+  min-height: 48px; line-height: 1.24;
+}
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: ""; position: absolute; top: 38px; right: 6px; width: 12px; height: 12px;
+  border: solid var(--slate); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+details[open] > summary::after { transform: translateY(6px) rotate(225deg) }
+.subject { display: block; color: var(--slate); font-size: 1.7em }
+.subject img { display: block; height: auto; max-width: 100% }
+/* Let the words keep the same letter size, including their different ink bounds. */
+.parts { --word: min(clamp(205px, 63vw, 268px), 100%) }
+#mind .subject img { width: var(--word) }
+#human .subject img { width: calc(var(--word) * 250.75 / 330) }
+#system .subject img { width: calc(var(--word) * 259 / 330) }
+.question { display: block; margin-top: 12px; text-wrap: pretty }
+.answer { max-width: 58ch; padding: 12px 0 23px }
+.answer h3 { font-size: 1.06em; font-weight: 600 }
+.answer p,.authors p { margin-top: .8em }
+.authors { display: grid; gap: clamp(42px, 8vw, 64px) }
+.authors article { display: grid; grid-template-columns: 40% minmax(0,1fr); gap: 5%; align-items: center }
+.authors img { width: 100%; height: auto; aspect-ratio: 538 / 716 }
+.authors article + article { grid-template-columns: minmax(0,1fr) 27%; column-gap: 5% }
+.authors article + article img { grid-area: 1 / 2; aspect-ratio: 282 / 747 }
+.authors article + article .bio { grid-area: 1 / 1 }
+@media (max-width: 459px) {
+  .authors article { row-gap: 16px }
+  .authors .bio { display: contents }
+  .authors .more { grid-column: 1 / -1; margin: 0 }
+  .authors article + article .brief { grid-area: 1 / 1 }
+}
+.join h2 + p { margin-top: .9em; color: var(--slate) }
+.registration { margin-top: 24px }
+.join form { max-width: 570px; margin-top: 26px }
+fieldset { border: 0; padding: 0; margin-bottom: 23px; min-width: 0 }
+legend { padding: 0; margin-bottom: 7px }
+fieldset label { display: inline-flex; align-items: center; min-height: 46px; margin-right: 22px; gap: 9px }
+input[type=radio] {
+  appearance: none;
+  width: 21px; height: 21px; margin: 0;
+  border: 1.5px solid var(--slate); border-radius: 50%;
+}
+input[type=radio]:checked {
+  background: radial-gradient(circle closest-side, var(--slate) 52%, transparent 57%);
+}
+label span,.hint { font-size: .85em; color: var(--slate) }
+textarea {
+  display: block; width: 100%; padding: 12px; margin: 10px 0 20px;
+  resize: vertical; border: 1px solid var(--slate); border-radius: 10px; background: white;
+}
+.hint { margin-top: 12px }
+footer { margin-top: 52px; padding-block: 20px 36px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; font-size: .92em }
+footer a,.text { display: inline-flex; min-height: 44px; align-items: center }
+footer a:last-child { margin-left: auto }
+footer .invite { gap: 10px }
+.fallback { display: none }
+.fallback:target { display: block; padding-block: 20px; overflow-wrap: anywhere }
+.text { color: var(--slate); text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px }
+dialog {
+  width: min(460px, calc(100% - 44px)); padding: clamp(18px, 5vw, 30px);
+  color: inherit; background: white; border: 2px solid var(--slate); border-radius: 23px;
+  max-height: calc(100dvh - var(--top) - var(--bottom) - 48px);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(60 68 97 / 36%) }
+body:has(dialog[open]) { overflow: hidden }
+dialog h2 { font-size: 27px; padding: 6px 0 20px }
+.close { float: right; width: 44px; height: 44px; margin: -3px -4px 6px 8px; color: var(--slate); font: 36px/1 Arial,sans-serif }
+.explanation { margin-bottom: 16px }
+dialog .pill { margin: 0 6px 8px 0 }
+video { width: 100%; max-height: 75vh }
+.video summary { padding-right: 40px }
+.transcript { white-space: pre-wrap; padding-bottom: 20px }
+@media (min-width: 560px) {
+  .wrap,.invitation { padding-inline: 46px }
+}
+@media (min-width: 880px) {
+  .cover,.wrap { width: min(94%, 1080px) }
+  .cover { --poster: clamp(380px, 48vh, 515px); display: grid; grid-template-columns: 50% 1fr; align-items: start }
+  .poster { width: min(100%, var(--poster)); justify-self: center }
+  .invitation {
+    display: flex; flex-direction: column; align-items: flex-start;
+    min-height: calc(min(47vw, var(--poster)) * var(--poster-depth) / var(--poster-units));
+    padding: calc(min(47vw, var(--poster)) * .14) 6% 0; text-align: left;
+  }
+  .names { font-size: clamp(30px, 3.25vw, 42px); line-height: 1.12; display: block; max-width: 15ch }
+  .intro { margin-inline: 0; font-size: 1.05em }
+  .where { margin-top: 18px }
+  .actions { margin-top: auto; padding-top: 30px }
+  .actions .pill { min-height: clamp(48px, 6.7vh, 72px) }
+  .actions .pill { flex: 0 1 auto }
+  .wrap { padding-inline: 4% }
+  .block,.video { margin-top: 88px }
+  .parts { --word: min(clamp(215px, 26vw, 300px), 100%); --axis: 35% }
+  .parts summary { display: grid; grid-template-columns: var(--axis) 1fr; align-items: center; padding-block: 27px }
+  .parts summary::after { top: calc(50% - 10px) }
+  .question { margin: 0; font-size: 1.08em }
+  .answer { margin-left: calc((100% - 40px) * .35); padding-right: 5% }
+  .authors { grid-template-columns: 1.08fr 1fr; gap: 7%; align-items: stretch }
+  .authors article { align-items: start }
+  .authors img { align-self: end }
+  .authors .bio { padding-top: clamp(12px, 1.6vw, 24px) }
+  .authors article + article { grid-template-columns: minmax(0,1fr) 29% }
+  .join { display: grid; grid-template-columns: 43% 1fr; gap: 0 5% }
+  .join form,.registration { margin-top: 4px }
+}
+@media (hover:hover) {
+  .pill:hover { background: rgb(60 68 97 / 7%) }
+  .filled:hover { background: var(--slate); border-color: var(--slate) }
+  .names:hover,summary:hover { color: var(--slate) }
+  .text:hover,.close:hover { color: var(--graphite) }
+  .canvas a:hover { outline: 2px solid var(--slate); outline-offset: 4px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  summary::after { transition: transform .18s ease-out }
+}
+@media (forced-colors:active) {
+  .canvas a { outline: 2px solid ButtonText }
+  .canvas, .subject img { background: white; forced-color-adjust: none }
+  input[type=radio], input[type=radio]:checked { appearance: auto; border: 0; background: none }
+}

@@ -2,16 +2,17 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const draft = $('#draft'), result = $('#result'), status = draft.querySelector('[role=status]');
-  const form = $('form'), share = $('.share'), copy = $('.copy');
+  const compose = $('#compose'), form = compose.querySelector('form');
+  const format = form.querySelector('fieldset'), question = $('#question');
+  const share = draft.querySelector('.share'), copy = draft.querySelector('.copy');
   const title = $('h1').textContent.trim();
-  const day = $('#join time').textContent;
+  const day = $('#join time').dataset.longDate;
   const authors = [...document.querySelectorAll('#authors article h3')]
     .map(heading => heading.textContent.trim()).join(' и ');
-  const format = $('#join .where').textContent;
   const url = document.body.dataset.url;
   const invitation = [
     '«' + title + '»', 'Авторский семинар. ' + authors + '.',
-    day + '. ' + format + '.'
+    day + '. Очно и онлайн.'
   ].join('\n\n');
   const signal = () => document.dispatchEvent(new Event('seminar:dialog'));
   const telegram = () => {
@@ -33,11 +34,13 @@
     draft.scrollTop=0;
     signal();
   }
-  $('.close').onclick=()=>draft.close();
+  for (const dialog of [compose, draft]) {
+    dialog.querySelector('.close').onclick=()=>dialog.close();
+    dialog.addEventListener('close',signal);
+  }
   draft.addEventListener('close',()=>{
     result.value='';
     status.textContent='';
-    signal();
   });
 
   // Only the configured invitation URL belongs in a public share.
@@ -81,18 +84,35 @@
     if (target) { target.tabIndex=-1; target.focus({preventScroll:true}); }
   });
 
-  // Before an organiser supplies a booking destination, prepare a message only.
-  if (form) {
-    form.onsubmit=event=>{
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const greeting='Хочу участвовать '+form.elements.format.value+' в семинаре «'+title+'» '+day+
-        '. Подскажите, пожалуйста, условия участия.';
-      show('Сообщение авторам',form.querySelector('.hint').textContent,
-        [greeting,$('#question').value.trim()].filter(Boolean).join('\n\n'));
+  for (const action of document.querySelectorAll('[data-compose]')) {
+    action.onclick=()=>{
+      const questionOnly = action.dataset.compose==='question';
+      $('#compose-title').textContent=questionOnly ? 'Задать вопрос' : 'Записаться';
+      format.hidden=questionOnly;
+      format.disabled=questionOnly;
+      question.required=questionOnly;
+      question.setCustomValidity('');
+      $('.optional-question').hidden=questionOnly;
+      compose.showModal();
+      if (questionOnly) question.focus();
+      signal();
     };
-    form.hidden=false;
+    action.hidden=false;
   }
+  question.oninput=()=>question.setCustomValidity('');
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const note=question.value.trim();
+    if (question.required && !note) question.setCustomValidity('Введите вопрос.');
+    if (!form.reportValidity()) return;
+    const greeting=question.required
+      ? 'Вопрос о семинаре «'+title+'» '+day+'.'
+      : 'Хочу участвовать '+form.elements.format.value+' в семинаре «'+title+'» '+day+
+        '. Подскажите, пожалуйста, как записаться.';
+    compose.close();
+    show('Сообщение авторам','Скопируйте сообщение и отправьте его авторам.',
+      [greeting,note].filter(Boolean).join('\n\n'));
+  };
   copy.onclick=async()=>{
     try {
       await navigator.clipboard.writeText(result.value);

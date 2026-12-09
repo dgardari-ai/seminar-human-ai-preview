@@ -5,6 +5,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: JetBrains Mono;
+  src: url(fonts/JetBrainsMono-Bold.ttf) format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
   font-family: PT;
   src: url(fonts/font-24.woff2);
   unicode-range: U+0000-00FF,U+2000-206F,U+2190-21FF;
@@ -13,7 +19,6 @@
 :root {
   --graphite: #262626;
   --slate: #3c4461;
-  --line: rgb(60 68 97 / 28%);
   --top: max(env(safe-area-inset-top), var(--safe-top, 0px));
   --bottom: max(env(safe-area-inset-bottom), var(--safe-bottom, 0px));
   --type: "American Typewriter", PT, Georgia, serif;
@@ -49,12 +54,12 @@ a,button,summary,input { touch-action: manipulation }
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .skip:focus { position: fixed; top: var(--top); left: 10px; padding: 12px; background: white; z-index: 3 }
-.wrap,.cover { width: min(100%, 560px); margin-inline: auto }
-.wrap,.invitation { padding-inline: 8.3% }
-.intro p,.answer p,.question,.authors p { text-wrap: pretty }
+.wrap,.opening { width: min(100%, 560px); margin-inline: auto }
+.wrap { padding-inline: 8.3% }
 
 /* The author positions the layers in one 255.369 pt wide field. */
-.cover { --poster-units: 255.369; --poster-depth: 434 }
+.opening { --poster-units: 255.369; --poster-depth: 434 }
+.cover { min-width: 0 }
 .poster { position: relative; aspect-ratio: var(--poster-units) / var(--poster-depth) }
 .canvas { position: absolute; inset: 0 0 auto; aspect-ratio: 1; container-type: inline-size }
 .canvas > * {
@@ -80,58 +85,111 @@ a,button,summary,input { touch-action: manipulation }
 .canvas h1 { --x: 0; --y: 76; --w: var(--poster-units) }
 .canvas .denis { --x: 30.363; --y: 156.776; --w: 100.370; transform: scaleX(-1) }
 .canvas .ivan { --x: 103.803; --y: 190.187; --w: 121.199 }
-.invitation { text-align: center; padding-top: clamp(32px, 10vw, 55px) }
-.names { display: inline-block; font-size: clamp(19px, 5vw, 26px); text-decoration: none; letter-spacing: -.03em; text-wrap: balance }
-.where { margin-top: .5em; color: var(--slate) }
-.intro { margin: 30px auto 0; max-width: 39ch; text-align: left }
-.intro p:first-child { font-size: 1.28em; line-height: 1.2; letter-spacing: -.025em }
-.intro p + p { margin-top: .85em }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px }
 .pill {
   display: inline-flex; min-height: 46px; padding: 9px 22px;
   align-items: center; justify-content: center; text-align: center;
   border: 2px solid var(--slate); border-radius: 50px;
   background: white; color: var(--slate); text-decoration: none; line-height: 1.2;
 }
-.actions .pill { flex: 1 1 185px }
 .filled { color: white; background: var(--graphite); border-color: var(--graphite) }
 .block,.video { margin-top: clamp(60px, 8vw, 96px) }
 .block>h2,.video>h2 { margin-bottom: .85em }
-.parts { border-top: 1px solid var(--line) }
-details { border-bottom: 1px solid var(--line) }
-summary {
-  position: relative; list-style: none; padding: 26px 40px 24px 0;
-  min-height: 48px; line-height: 1.24;
+.program { min-width: 0; container-type: inline-size }
+.parts {
+  --u: calc(100cqw / var(--poster-units));
+  padding: calc(28 * var(--u)) calc(21.3 * var(--u)) 0;
 }
-summary::-webkit-details-marker { display: none }
-summary::after {
-  content: ""; position: absolute; top: 38px; right: 6px; width: 12px; height: 12px;
-  border: solid var(--slate); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+.topic + .topic { margin-top: calc(15 * var(--u)) }
+#human {
+  --question-width: 157.5;
+  --figure-width: 92.982;
+  --figure-drop: 54.6;
+  --figure-overhang: 12.415;
+  --figure-shape: url(art/question-human-figure.png);
 }
-details[open] > summary::after { transform: translateY(6px) rotate(225deg) }
-.subject { display: block; color: var(--slate); font-size: 1.7em }
-.subject img { display: block; height: auto; max-width: 100% }
-/* Let the words keep the same letter size, including their different ink bounds. */
-.parts { --word: min(clamp(205px, 63vw, 268px), 100%) }
-#mind .subject img { width: var(--word) }
-#human .subject img { width: calc(var(--word) * 250.75 / 330) }
-#system .subject img { width: calc(var(--word) * 259 / 330) }
-.question { display: block; margin-top: 12px; text-wrap: pretty }
-.answer { max-width: 58ch; padding: 12px 0 23px }
-.answer h3 { font-size: 1.06em; font-weight: 600 }
-.answer p,.authors p { margin-top: .8em }
-.authors { display: grid; gap: clamp(42px, 8vw, 64px) }
-.authors article { display: grid; grid-template-columns: 40% minmax(0,1fr); gap: 5%; align-items: center }
-.authors img { width: 100%; height: auto; aspect-ratio: 538 / 716 }
-.authors article + article { grid-template-columns: minmax(0,1fr) 27%; column-gap: 5% }
-.authors article + article img { grid-area: 1 / 2; aspect-ratio: 282 / 747 }
-.authors article + article .bio { grid-area: 1 / 1 }
-@media (max-width: 459px) {
-  .authors article { row-gap: 16px }
-  .authors .bio { display: contents }
-  .authors .more { grid-column: 1 / -1; margin: 0 }
-  .authors article + article .brief { grid-area: 1 / 1 }
+#mind {
+  --question-width: 182.3;
+  --figure-width: 112.321;
+  --figure-drop: 72.46;
+  --figure-overhang: 12.415;
+  --figure-shape: url(art/question-mind-figure.png);
+  --toggle-bottom: 3;
+  margin-top: calc(16.2 * var(--u));
 }
+#system {
+  --question-width: 213;
+  --figure-width: 97.106;
+  --figure-drop: 38.14;
+  --figure-overhang: 14.76;
+  --figure-shape: url(art/question-system-figure.png);
+  --toggle-bottom: 6.7;
+}
+.topic > summary { position: relative; display: block; list-style: none }
+.topic > summary::-webkit-details-marker { display: none }
+.topic-title { position: relative; color: var(--slate); font-size: clamp(26px, 6vw, 44px) }
+.topic-title img {
+  display: block;
+  width: min(calc(var(--question-width) * var(--u)), 100%);
+  height: auto;
+}
+.topic-lead {
+  display: block;
+  margin-top: calc(10.77 * var(--u));
+  padding-inline-end: calc(26 * var(--u));
+  font-size: max(.875rem, calc(10.779 * var(--u)));
+  line-height: max(1.2em, calc(13 * var(--u)));
+  white-space: pre-line;
+}
+.topic-toggle {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--toggle-bottom, 1) * var(--u));
+  width: calc(16 * var(--u));
+  height: auto;
+}
+.topic[open] .topic-toggle { clip-path: inset(40% 0) }
+.answer { display: flow-root; padding-top: calc(14.5 * var(--u)) }
+.topic-figure {
+  display: block;
+  float: right;
+  width: calc(var(--figure-width) * var(--u));
+  height: auto;
+  margin-block-start: calc(var(--figure-drop) * var(--u));
+  margin-inline: calc(7 * var(--u)) calc(-1 * var(--figure-overhang) * var(--u));
+  shape-outside: var(--figure-shape);
+  shape-image-threshold: .15;
+  shape-margin: calc(5 * var(--u));
+}
+.topic-points {
+  margin: 0;
+  padding-inline-start: calc(9.6 * var(--u));
+  list-style-type: decimal-leading-zero;
+  font-size: max(.875rem, calc(10.779 * var(--u)));
+  font-weight: 600;
+  line-height: max(1.09em, calc(11 * var(--u)));
+}
+.topic-points li + li { margin-top: calc(6.7 * var(--u)) }
+.topic-points li::marker {
+  content: counter(list-item, decimal-leading-zero) ' \2009';
+  color: var(--slate);
+  font: 700 calc(12 * var(--u)) JetBrains Mono, ui-monospace, monospace;
+}
+.display-title img {
+  display: block;
+  width: auto;
+  height: clamp(24px, 7.2vw, 42px);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.authors-portrait {
+  display: block;
+  width: min(92%, 345px);
+  height: auto;
+  margin: 0 auto clamp(26px, 6vw, 44px);
+}
+.authors { display: grid; gap: clamp(26px, 6vw, 42px) }
+.authors p { margin-top: .55em }
 .join h2 + p { margin-top: .9em; color: var(--slate) }
 .registration { margin-top: 24px }
 .join form { max-width: 570px; margin-top: 26px }
@@ -172,53 +230,40 @@ dialog h2 { font-size: 27px; padding: 6px 0 20px }
 .explanation { margin-bottom: 16px }
 dialog .pill { margin: 0 6px 8px 0 }
 video { width: 100%; max-height: 75vh }
-.video summary { padding-right: 40px }
+.video summary { padding-block: .8em; color: var(--slate) }
 .transcript { white-space: pre-wrap; padding-bottom: 20px }
 @media (min-width: 560px) {
-  .wrap,.invitation { padding-inline: 46px }
+  .wrap { padding-inline: 46px }
 }
 @media (min-width: 880px) {
-  .cover,.wrap { width: min(94%, 1080px) }
-  .cover { --poster: clamp(380px, 48vh, 515px); display: grid; grid-template-columns: 50% 1fr; align-items: start }
-  .poster { width: min(100%, var(--poster)); justify-self: center }
-  .invitation {
-    display: flex; flex-direction: column; align-items: flex-start;
-    min-height: calc(min(47vw, var(--poster)) * var(--poster-depth) / var(--poster-units));
-    padding: calc(min(47vw, var(--poster)) * .14) 6% 0; text-align: left;
+  .opening,.wrap { width: min(94%, 1080px) }
+  .opening {
+    --poster-width: clamp(375px, 48vh, 515px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 3.5vw, 58px);
+    align-items: start;
   }
-  .names { font-size: clamp(30px, 3.25vw, 42px); line-height: 1.12; display: block; max-width: 15ch }
-  .intro { margin-inline: 0; font-size: 1.05em }
-  .where { margin-top: 18px }
-  .actions { margin-top: auto; padding-top: 30px }
-  .actions .pill { min-height: clamp(48px, 6.7vh, 72px) }
-  .actions .pill { flex: 0 1 auto }
+  .poster { width: min(100%, var(--poster-width)); margin-inline: auto }
+  .parts {
+    --u: calc(min(100cqw, 440px) / var(--poster-units));
+    padding-top: calc(var(--poster-width) * .14);
+  }
   .wrap { padding-inline: 4% }
   .block,.video { margin-top: 88px }
-  .parts { --word: min(clamp(215px, 26vw, 300px), 100%); --axis: 35% }
-  .parts summary { display: grid; grid-template-columns: var(--axis) 1fr; align-items: center; padding-block: 27px }
-  .parts summary::after { top: calc(50% - 10px) }
-  .question { margin: 0; font-size: 1.08em }
-  .answer { margin-left: calc((100% - 40px) * .35); padding-right: 5% }
-  .authors { grid-template-columns: 1.08fr 1fr; gap: 7%; align-items: stretch }
-  .authors article { align-items: start }
-  .authors img { align-self: end }
-  .authors .bio { padding-top: clamp(12px, 1.6vw, 24px) }
-  .authors article + article { grid-template-columns: minmax(0,1fr) 29% }
+  #authors { width: min(94%, 650px) }
   .join { display: grid; grid-template-columns: 43% 1fr; gap: 0 5% }
   .join form,.registration { margin-top: 4px }
 }
 @media (hover:hover) {
   .pill:hover { background: rgb(60 68 97 / 7%) }
   .filled:hover { background: var(--slate); border-color: var(--slate) }
-  .names:hover,summary:hover { color: var(--slate) }
+  .topic summary:hover .topic-lead { color: var(--slate) }
   .text:hover,.close:hover { color: var(--graphite) }
   .canvas a:hover { outline: 2px solid var(--slate); outline-offset: 4px }
 }
-@media (prefers-reduced-motion:no-preference) {
-  summary::after { transition: transform .18s ease-out }
-}
 @media (forced-colors:active) {
   .canvas a { outline: 2px solid ButtonText }
-  .canvas, .subject img { background: white; forced-color-adjust: none }
+  .canvas, .topic-title img, .topic-toggle { background: white; forced-color-adjust: none }
   input[type=radio], input[type=radio]:checked { appearance: auto; border: 0; background: none }
 }

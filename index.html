@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
 <meta name="theme-color" content="#ffffff">
 <title>Человек в эпоху ИИ — Денис Гардари и Иван Трохин</title>
-<meta name="description" content="Авторский семинар. Денис&nbsp;Гардари и Иван&nbsp;Трохин о природе искусственного интеллекта, человеческом мышлении и своей практике работы с ИИ. 21 декабря 2026, в мастерской и онлайн.">
+<meta name="description" content="Авторский семинар. Денис&nbsp;Гардари и Иван&nbsp;Трохин о природе искусственного интеллекта, человеческом мышлении и своей практике работы с ИИ. 22 декабря 2026, в мастерской и онлайн.">
 <link rel="icon" href="art/plus.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script src="bridge.js"></script>
@@ -17,65 +17,104 @@
 <body id="top" data-url="https://dgardari-ai.github.io/seminar-human-ai-preview/">
 <a class="skip" href="#program">К программе</a>
 <main>
+<div class="opening">
 <section class="cover" aria-labelledby="title">
   <div class="poster">
     <div class="canvas">
-      <time class="stamp" datetime="2026-12-21"><span class="sr">21 декабря 2026</span><img src="art/date.svg" alt=""></time>
+      <time class="stamp" datetime="2026-12-22"><span class="sr">22 декабря 2026</span><img src="art/date.svg" alt=""></time>
       <h1 id="title"><span class="sr">Человек в эпоху ИИ</span><img src="art/title.svg" alt=""></h1>
       <img class="denis" src="art/denis-book.png" width="288" height="642" alt="" fetchpriority="high">
       <img class="ivan" src="art/ivan-laptop.png" width="419" height="658" alt="" fetchpriority="high">
       <a class="label" href="#program" aria-label="Авторский семинар — к программе"><img src="art/seminar.svg" alt=""></a>
     </div>
   </div>
-  <div class="invitation">
-    <a class="names" href="#authors">Денис&nbsp;Гардари и Иван&nbsp;Трохин</a>
-    <p class="where">В мастерской и онлайн</p>
-    <div class="intro">
-      <p>Что меняется в человеке, когда он начинает мыслить вместе с машиной?</p>
-      <p>Когда искусственный интеллект помогает нам увидеть то, чего мы прежде не замечали? Когда мы принимаем его ответ за собственную мысль?</p>
-      <p>Разберём, как устроен современный ИИ. Покажем нашу систему совместной работы на примерах исследований и цифровых проектов.</p>
-    </div>
-    <nav class="actions" aria-label="О семинаре">
-      <a class="pill filled enroll" href="#join">Хочу участвовать</a>
-      <a class="pill invite" href="#invitation">Поделиться</a>
-    </nav>
-  </div>
-</section>
 
-<section class="wrap block" id="program" aria-labelledby="program-title">
-  <h2 id="program-title">Программа</h2>
-  <div class="parts"><details id="mind">
-          <summary><span class="subject"><span class="sr">Интеллект</span><img src="art/mind.svg" alt=""></span>
-          <span class="question">Может ли машина мыслить?</span></summary>
-          <div class="answer"><h3>Философия искусственного интеллекта</h3>
-          <p>Речь позволила людям мыслить вместе. Письменность позволила вернуться к мысли человека, которого уже нет рядом. Что меняется теперь, когда написанное может нам ответить?</p><p>Разберём, как языковая модель строит ответ и по каким признакам можно судить, понимает ли она смысл сказанного.</p></div>
-        </details><details id="human">
-          <summary><span class="subject"><span class="sr">Человек</span><img src="art/human.svg" alt=""></span>
-          <span class="question">Что ИИ делает с нашим мышлением?</span></summary>
-          <div class="answer"><h3>Антропология мышления</h3>
-          <p>Бывает, что ИИ уже ответил на наш вопрос, а мы только теперь поняли, о чём хотели спросить.</p><p>Разберём, когда такой разговор помогает яснее выразить собственную мысль и когда чужой убедительный ответ подменяет наше суждение. Поговорим о памяти, внимании и творчестве.</p></div>
-        </details><details id="system">
-          <summary><span class="subject"><span class="sr">Система</span><img src="art/system.svg" alt=""></span>
-          <span class="question">Как построить собственную систему работы с ИИ?</span></summary>
-          <div class="answer"><h3>Архитектура взаимодействия</h3>
-          <p>Что сохранить из сегодняшнего разговора, чтобы через месяц продолжить работу с той же мысли?</p><p>Покажем, как мы связываем замыслы, источники и решения, распределяем задачи между ИИ-помощниками и проверяем результат. Обсудим, что из этого пригодится вам и где достаточно простого диалога.</p></div>
-        </details></div>
 </section>
+<section class="program" id="program" aria-labelledby="program-title">
+  <h2 class="sr" id="program-title">Программа семинара</h2>
+  <div class="parts"><details class="topic" id="human">
+  <summary aria-labelledby="human-title" aria-describedby="human-lead">
+    <h3 class="topic-title" id="human-title"><span class="sr">Вместе или вместо?</span><img src="art/question-human.svg" alt=""></h3>
+    <span class="topic-lead" id="human-lead">Разберем, что такое мышление
+интеллект и деятельность.
+Поговорим о памяти, внимании
+и творчестве. И о том, какие
+риски и перспективы нам
+подкидывает современность.</span>
+    <img class="topic-toggle" src="art/question-plus.svg" alt="">
+  </summary>
+  <div class="answer">
+    <img class="topic-figure" src="art/question-human-figure.png" width="450" height="917" alt="" loading="lazy">
+    <ol class="topic-points">
+      <li>Генезис мышления и теория когнитивности.</li>
+      <li>Антропология творческой деятельности и нюансы проектных процессов.</li>
+      <li>Распределение функций памяти и внимания между человеком и системой ИИ.</li>
+      <li>Авторство и творческая инициатива в диалоге с ИИ.</li>
+      <li>Самостоятельность мышления в условиях делегирования интеллектуальных задач.</li>
+    </ol>
+  </div>
+</details>
+<details class="topic" id="mind">
+  <summary aria-labelledby="mind-title" aria-describedby="mind-lead">
+    <h3 class="topic-title" id="mind-title"><span class="sr">На что способен AI на самом деле?</span><img src="art/question-mind.svg" alt=""></h3>
+    <span class="topic-lead" id="mind-lead">Разберём, как устроен ИИ,
+как языковая модель строит
+ответ, в чем разница между
+проектами и агентами, а также
+плюсы и минусы разных
+моделей и систем.</span>
+    <img class="topic-toggle" src="art/question-plus.svg" alt="">
+  </summary>
+  <div class="answer">
+    <img class="topic-figure" src="art/question-mind-figure.png" width="538" height="716" alt="" loading="lazy">
+    <ol class="topic-points">
+      <li>Устройство больших языковых моделей и механизмы формирования ответа.</li>
+      <li>Границы языковых моделей в рассуждении, исследовании и творческой работе.</li>
+      <li>Достоверность ответов ИИ и способы проверки источников.</li>
+      <li>Проекты и агенты как способы организации работы с ИИ.</li>
+      <li>Критерии выбора моделей и систем для конкретных задач.</li>
+    </ol>
+  </div>
+</details>
+<details class="topic" id="system">
+  <summary aria-labelledby="system-title" aria-describedby="system-lead">
+    <h3 class="topic-title" id="system-title"><span class="sr">Как создать свою систему взаимодействия?</span><img src="art/question-system.svg" alt=""></h3>
+    <span class="topic-lead" id="system-lead">Разберём, как организовать
+процесс. Покажем нашу систему
+совместной работы на примерах
+исследований и цифровых
+проектов.</span>
+    <img class="topic-toggle" src="art/question-plus.svg" alt="">
+  </summary>
+  <div class="answer">
+    <img class="topic-figure" src="art/question-system-figure.png" width="337" height="639" alt="" loading="lazy">
+    <ol class="topic-points">
+      <li>Замысел, постановка задачи и критерии результата в совместной работе.</li>
+      <li>Организация контекста и памяти в исследовательской и проектной деятельности.</li>
+      <li>Распределение ролей между человеком, моделями и специализированными агентами.</li>
+      <li>Циклы проверки и корректировки результатов совместной работы.</li>
+      <li>Архитектура взаимодействия с ИИ в исследованиях и цифровых проектах.</li>
+    </ol>
+  </div>
+</details></div>
+</section>
+</div>
 <section class="wrap block" id="authors" aria-labelledby="authors-title">
-  <h2 id="authors-title">Авторы</h2>
+  <h2 class="display-title" id="authors-title"><span class="sr">Авторы семинара</span><img src="art/section-authors.svg" alt=""></h2>
+  <img class="authors-portrait" src="art/authors-together.webp" width="692" height="932" alt="Денис Гардари и Иван Трохин" loading="lazy">
   <div class="authors"><article>
-          <img src="art/denis-tablet.png" loading="lazy" alt="">
-          <div class="bio"><div class="brief"><h3>Денис Гардари</h3>
-          <p>Философ, антрополог, художник, дизайнер.</p></div><p class="more">Автор «Мышления х.0» — концепции исторического развития форм человеческого мышления.</p></div>
+          <h3>Денис Гардари</h3>
+          <p>Философ, антрополог, художник, дизайнер.</p>
+          <p>Автор «Мышления х.0» — концепции исторического развития форм человеческого мышления.</p>
         </article><article>
-          <img src="art/ivan-arms.png" loading="lazy" alt="">
-          <div class="bio"><div class="brief"><h3>Иван Трохин</h3>
-          <p>Предприниматель, специалист по маркетингу, аналитике и созданию цифровых продуктов.</p></div><p class="more">Разрабатывает системы и инструменты работы с ИИ.</p></div>
+          <h3>Иван Трохин</h3>
+          <p>Предприниматель, специалист по маркетингу, аналитике и созданию цифровых продуктов.</p>
+          <p>Разрабатывает системы и инструменты работы с ИИ.</p>
         </article></div>
 </section>
 <section class="wrap block join" id="join" aria-labelledby="join-title">
-  <div><h2 id="join-title">Запись</h2>
-  <p><time datetime="2026-12-21">21 декабря 2026</time><br>В мастерской и онлайн</p></div>
+  <div><h2 class="display-title" id="join-title"><span class="sr">Авторский семинар</span><img src="art/section-seminar.svg" alt=""></h2>
+  <p><time datetime="2026-12-22">22 декабря 2026</time><br><span class="where">В мастерской и онлайн</span></p></div>
     <form hidden autocomplete="off">
     <fieldset><legend>Как вам удобнее?</legend>
       <label><input type="radio" name="format" value="в мастерской" required>В мастерской</label>
@@ -94,7 +133,7 @@
   <a href="#top">Наверх ↑</a>
 </footer>
 <div class="wrap fallback" id="invitation">
-  <p>«Человек в эпоху ИИ». Авторский семинар. Денис&nbsp;Гардари и Иван&nbsp;Трохин. 21 декабря 2026, в мастерской и онлайн.</p>
+  <p>«Человек в эпоху ИИ». Авторский семинар. Денис&nbsp;Гардари и Иван&nbsp;Трохин. 22 декабря 2026, в мастерской и онлайн.</p>
   <p>https://dgardari-ai.github.io/seminar-human-ai-preview/</p>
 </div>
 <dialog id="draft" aria-labelledby="draft-title">

@@ -5,10 +5,13 @@
   const form = $('form'), share = $('.share'), copy = $('.copy');
   const title = $('h1').textContent.trim();
   const day = $('#join time').textContent;
+  const authors = [...document.querySelectorAll('#authors article h3')]
+    .map(heading => heading.textContent.trim()).join(' и ');
+  const format = $('#join .where').textContent;
   const url = document.body.dataset.url;
   const invitation = [
-    '«' + title + '»', 'Авторский семинар. ' + $('.names').textContent + '.',
-    day + '. ' + $('.where').textContent + '.', $('.intro p').textContent
+    '«' + title + '»', 'Авторский семинар. ' + authors + '.',
+    day + '. ' + format + '.'
   ].join('\n\n');
   const signal = () => document.dispatchEvent(new Event('seminar:dialog'));
   const telegram = () => {

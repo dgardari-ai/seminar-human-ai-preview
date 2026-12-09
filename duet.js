@@ -10,7 +10,7 @@
   const scenes = [
     {name: 'denis', label: 'Перелистнуть страницу', width: 306, height: 660},
     {name: 'ivan', label: 'Повторить жест Вани', width: 437, height: 676},
-    {name: 'robot', label: 'Подпрыгнуть с агентом', atlas: 'robot-action.webp?v=2', width: 224, height: 295, baseWidth: 224, baseHeight: 251,
+    {name: 'robot', label: 'Подпрыгнуть с агентом', width: 224, height: 295, baseWidth: 224, baseHeight: 251,
       left: 0, top: 44, columns: 5, frames: 21, duration: 820}
   ];
   const margin = 9;
@@ -21,8 +21,6 @@
     const image = poster.querySelector(`img.${art.name}`);
     if (!image) return null;
     const layer = document.createElement('canvas');
-    layer.width = art.width;
-    layer.height = art.height;
     layer.className = 'cover-action-frame';
     layer.dataset.actor = art.name;
     layer.hidden = true;
@@ -68,12 +66,17 @@
     }
   }
 
-  function load(actor) {
+  function load(actor, priority = 'low') {
     if (!actor.loading) {
       const atlas = new Image();
-      atlas.fetchPriority = 'low';
-      atlas.src = new URL(actor.art.atlas ?? `${actor.art.name}-action.webp`, spriteFolder).href;
+      atlas.fetchPriority = priority;
+      atlas.src = new URL(`${actor.art.name}-action.webp?v=3`, spriteFolder).href;
       actor.loading = atlas.decode().then(() => {
+        const rowWidth = actor.art.columns ?? columns;
+        const rowCount = Math.ceil((actor.art.frames ?? frames) / rowWidth);
+        // The atlas can have a smaller raster than the logical poster layout.
+        actor.layer.width = atlas.naturalWidth / rowWidth;
+        actor.layer.height = atlas.naturalHeight / rowCount;
         actor.atlas = atlas;
       }, () => { actor.loading = null; });
     }
@@ -89,11 +92,11 @@
   }
 
   function draw(actor, index) {
-    const {context, atlas, art} = actor;
-    context.clearRect(0, 0, art.width, art.height);
+    const {context, atlas, art, layer: {width, height}} = actor;
+    context.clearRect(0, 0, width, height);
     const rowWidth = art.columns ?? columns;
-    context.drawImage(atlas, (index % rowWidth) * art.width, Math.floor(index / rowWidth) * art.height,
-      art.width, art.height, 0, 0, art.width, art.height);
+    context.drawImage(atlas, (index % rowWidth) * width, Math.floor(index / rowWidth) * height, width, height,
+      0, 0, width, height);
   }
 
   function act(actor) {
@@ -115,8 +118,13 @@
     actor.tick = requestAnimationFrame(tick);
   }
 
-  function stopTimers() {
+  function stopGreeting() {
     clearTimeout(showTimer);
+    showTimer = 0;
+  }
+
+  function stopTimers() {
+    stopGreeting();
     clearTimeout(responseTimer);
   }
 
@@ -130,17 +138,30 @@
     stopTimers();
     shown = true;
     const request = ++actor.request;
-    await load(actor);
+    await load(actor, 'high');
     if (actor.request !== request || (hovered && !actor.button.matches(':hover'))) return;
     act(actor);
   }
 
+  function canGreet() {
+    return visible && !shown && !desktop.matches && !document.hidden && !reduced.matches;
+  }
+
   async function greet() {
-    await Promise.all(people.map(load));
-    if (desktop.matches || shown || !visible || document.hidden || reduced.matches) return;
+    if (!canGreet()) return;
+    const timer = showTimer;
+    await Promise.all(people.map(actor => load(actor)));
+    if (showTimer !== timer || !canGreet()) return;
     shown = true;
-    act(actors[0]);
-    responseTimer = setTimeout(() => act(actors[1]), 560);
+    act(denis);
+    responseTimer = setTimeout(() => act(ivan), 560);
+  }
+
+  function scheduleGreeting() {
+    stopGreeting();
+    if (!canGreet()) return;
+    people.forEach(actor => load(actor));
+    showTimer = setTimeout(greet, 1650);
   }
 
   function connect(actor) {
@@ -156,11 +177,8 @@
     layout();
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.intersectionRatio >= .4;
-      if (visible && !reduced.matches) {
-        actors.forEach(load);
-        if (!desktop.matches && !shown) showTimer = setTimeout(greet, 1650);
-      }
       if (!entry.isIntersecting) rest();
+      else scheduleGreeting();
     }, {threshold:[0,.4]});
     observer.observe(actors[1].image);
     people.forEach(connect);
@@ -170,12 +188,14 @@
       ivan.button.after(robot.button);
       connect(robot);
       layout();
-      if (visible && !reduced.matches) load(robot);
     }, () => { /* The other characters stay available without the optional figure. */ });
-    desktop.addEventListener('change', stopTimers);
+    desktop.addEventListener('change', () => {stopTimers(); scheduleGreeting();});
     addEventListener('resize', layout);
     addEventListener('pagehide', rest);
-    reduced.addEventListener('change', rest);
-    document.addEventListener('visibilitychange', () => {if (document.hidden) rest();});
+    reduced.addEventListener('change', () => {rest(); scheduleGreeting();});
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) rest();
+      else scheduleGreeting();
+    });
   }).catch(() => { /* The original poster remains visible if its images cannot be decoded. */ });
 })();

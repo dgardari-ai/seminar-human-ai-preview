@@ -121,7 +121,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
 .parts > .poster-action { margin-top: calc(22.7 * var(--u)) }
 .topic + .topic { margin-top: calc(15 * var(--u)) }
 #human {
-  --question-width: 157.5;
+  --question-width: 147.173;
   --figure-width: 92.982;
   --figure-drop: 54.6;
   --figure-overhang: 12.415;
@@ -133,7 +133,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
   );
 }
 #mind {
-  --question-width: 182.3;
+  --question-width: 176.84;
   --figure-width: 112.321;
   --figure-drop: 72.46;
   --figure-overhang: 12.415;
@@ -147,7 +147,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
   margin-top: calc(16.2 * var(--u));
 }
 #system {
-  --question-width: 213;
+  --question-width: 202.923;
   --figure-width: 97.106;
   --figure-drop: 38.14;
   --figure-overhang: 14.76;
@@ -225,12 +225,12 @@ main { container-type: inline-size; --poster-units: 255.369 }
 .display-title img {
   display: block;
   width: auto;
-  height: calc(55 * var(--u));
+  height: calc(var(--section-title-height) * var(--u));
   max-width: 100%;
   object-fit: contain;
   object-position: left center;
 }
-#authors { order: 2; margin-top: calc(30.1 * var(--u)) }
+#authors { order: 2; --section-title-height: 43.59; margin-top: calc(30.1 * var(--u)) }
 .authors-portrait {
   display: block;
   width: min(100%, calc(154 * var(--u)));
@@ -264,8 +264,8 @@ main { container-type: inline-size; --poster-units: 255.369 }
     29.34% 97.13%, 100% 97.13%
   );
 }
-.benefits-title img { display: block; width: min(100%, calc(195.3 * var(--u))); height: auto }
-.join { order: 4; margin-top: calc(29.3 * var(--u)); padding-bottom: calc(144.7 * var(--u)) }
+.benefits-title img { display: block; width: min(100%, calc(188.923 * var(--u))); height: auto }
+.join { order: 4; --section-title-height: 43.257; margin-top: calc(29.3 * var(--u)); padding-bottom: calc(144.7 * var(--u)) }
 .participation-facts,.participation-facts dl {
   display: grid;
   gap: calc(10.9 * var(--u));
@@ -431,7 +431,16 @@ video { width: 100%; max-height: 75vh }
   .filled:hover { background: var(--slate); border-color: var(--slate) }
   .topic summary:hover .topic-lead { color: var(--slate) }
   .close:hover { color: var(--graphite) }
-  .canvas a:hover,.poster-action:hover,.share-control:hover { outline: 2px solid var(--slate); outline-offset: 4px }
+}
+@media (hover:hover) and (forced-colors:none) {
+  :is(.canvas a,.poster-action,.share-control):hover:not(:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 2px solid var(--slate);
+    border-radius: inherit;
+    pointer-events: none;
+  }
 }
 @media (forced-colors:active) {
   .canvas a,.poster-action { outline: 2px solid ButtonText }

@@ -1,0 +1,32 @@
+@media (prefers-reduced-motion: no-preference) {
+  .motion-waiting:not(:focus-within), .motion-folding { opacity: 0 }
+}
+
+/* The heading image stays in flow and still owns the final pixels. */
+.display-title { position: relative }
+.motion-outline-library { position: absolute; pointer-events: none }
+.motion-fold-layer {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.motion-fold-source {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.motion-letter {
+  position: absolute;
+  display: block;
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+}
+.motion-letter svg { display: block; width: 100%; height: 100%; overflow: visible }
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .motion-fold-layer { display: none }
+  .motion-folding, .motion-waiting { opacity: 1 }
+}

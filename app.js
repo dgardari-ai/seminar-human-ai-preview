@@ -43,8 +43,7 @@
     status.textContent='';
   });
 
-  // Only the configured invitation URL belongs in a public share.
-  // Never send the current WebView URL, Telegram launch parameters or the visitor's draft.
+  // Share the configured page URL on touch devices. The desktop button opens a copyable link.
   async function shareInvitation() {
     if (!url) {
       show('Приглашение','Публичной ссылки пока нет. Можно поделиться текстом приглашения.',invitation);
@@ -53,13 +52,13 @@
     const app=telegram();
     if (app) {
       try {
-        app.openTelegramLink('https://t.me/share/url?'+new URLSearchParams({url,text:invitation}));
+        app.openTelegramLink('https://t.me/share/url?'+new URLSearchParams({url}));
         return;
       } catch { /* Continue with the system share sheet or a copyable link. */ }
     }
-    if (navigator.share) {
+    if (navigator.maxTouchPoints > 0 && navigator.share) {
       try {
-        await navigator.share({title,text:invitation,url});
+        await navigator.share({url});
         return;
       } catch (error) {
         if (error.name==='AbortError') return;
@@ -85,7 +84,8 @@
   });
 
   for (const action of document.querySelectorAll('[data-compose]')) {
-    action.onclick=()=>{
+    action.onclick=event=>{
+      event.preventDefault();
       const questionOnly = action.dataset.compose==='question';
       $('#compose-title').textContent=questionOnly ? 'Задать вопрос' : 'Записаться';
       format.hidden=questionOnly;

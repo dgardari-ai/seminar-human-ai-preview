@@ -54,9 +54,11 @@ a,button,summary,input { touch-action: manipulation }
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .skip:focus { position: fixed; top: var(--top); left: 10px; padding: 12px; background: white; z-index: 3 }
-.wrap,.opening { width: min(100%, 560px); margin-inline: auto }
+.wrap,.cover,.program { width: min(100%, 560px); margin-inline: auto }
 .wrap { padding-inline: 8.3% }
 main { container-type: inline-size; --poster-units: 255.369 }
+.seminar-layout { display: flex; flex-direction: column; reading-flow: flex-visual }
+.opening,.program-column,.seminar-details { display: contents }
 
 /* The author positions the layers in one 255.369 pt wide field. */
 .opening { --poster-depth: 434 }
@@ -96,7 +98,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
 .filled { color: white; background: var(--graphite); border-color: var(--graphite) }
 .video { margin-top: clamp(60px, 8vw, 96px) }
 .video>h2 { margin-bottom: .85em }
-.program { min-width: 0; container-type: inline-size }
+.program { order: 1; min-width: 0; container-type: inline-size }
 .parts {
   --u: calc(100cqw / var(--poster-units));
   padding: calc(28 * var(--u)) calc(21.3 * var(--u)) 0;
@@ -220,7 +222,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
   object-fit: contain;
   object-position: left center;
 }
-#authors { margin-top: calc(30.1 * var(--u)) }
+#authors { order: 2; margin-top: calc(30.1 * var(--u)) }
 .authors-portrait {
   display: block;
   width: min(100%, calc(154 * var(--u)));
@@ -241,7 +243,21 @@ main { container-type: inline-size; --poster-units: 255.369 }
   overflow-wrap: normal;
 }
 .authors p { margin-top: calc(9 * var(--u)) }
-.join { margin-top: calc(29.3 * var(--u)); padding-bottom: calc(144.7 * var(--u)) }
+.benefits {
+  order: 3;
+  margin-top: calc(29.3 * var(--u));
+  --figure-width: 112.56;
+  --figure-drop: 14.108;
+  --figure-overhang: 19;
+  --figure-shape: polygon(
+    100% 9.76%, 15.87% 9.76%, 10.78% 10.43%, 7.78% 11.95%, 5.39% 25.95%,
+    9.58% 39.45%, 15.87% 46.53%, 16.47% 63.06%, 8.08% 66.60%, 4.79% 72.17%,
+    6.89% 75.37%, 17.96% 81.28%, 18.26% 83.30%, 24.55% 86.84%, 24.85% 94.27%,
+    29.34% 97.13%, 100% 97.13%
+  );
+}
+.benefits-title img { display: block; width: min(100%, calc(195.3 * var(--u))); height: auto }
+.join { order: 4; margin-top: calc(29.3 * var(--u)); padding-bottom: calc(144.7 * var(--u)) }
 .participation-facts {
   display: grid;
   gap: calc(10.9 * var(--u));
@@ -309,7 +325,6 @@ video { width: 100%; max-height: 75vh }
     column-gap: calc(var(--desktop-gap) * var(--desktop-unit));
     align-items: start;
   }
-  .opening { display: contents }
   .cover { grid-area: 1 / 1 }
   .poster {
     --poster-units: 265;
@@ -323,7 +338,13 @@ video { width: 100%; max-height: 75vh }
   .canvas .ivan { --x: 96.861; --y: 244.537; --w: 157.161 }
   .video { width: 100%; padding-inline: 0 }
 
-  .program { grid-area: 1 / 2 / span 2; padding-top: calc(40.367 * var(--desktop-unit)) }
+  .program-column {
+    display: block;
+    grid-area: 1 / 2 / span 2;
+    padding-top: calc(40.367 * var(--desktop-unit));
+    min-width: 0;
+    container-type: inline-size;
+  }
   .program-tools,.parts { --u: calc(100cqw / var(--desktop-right)) }
   .program-tools {
     display: flex;
@@ -350,8 +371,15 @@ video { width: 100%; max-height: 75vh }
   .topic-lead > span { display: block; min-height: calc(13 * var(--u)) }
   #human .topic-figure { display: none }
 
-  .seminar-details { grid-area: 2 / 1; min-width: 0; text-align: right }
+  .seminar-details { display: block; grid-area: 2 / 1; min-width: 0; text-align: right }
   .block { --u: var(--desktop-unit); width: 100%; padding-inline: 0 }
+  .benefits {
+    --u: calc(100cqw / var(--desktop-right));
+    --figure-overhang: 26.5;
+    margin-top: calc(31.41 * var(--u));
+  }
+  .benefits .topic-points { font-weight: normal }
+  .benefits .topic-number { color: #644943 }
   #authors { margin-top: calc(30.815 * var(--u)) }
   .display-title img { margin-inline-start: auto; object-position: right center }
   .authors { margin-top: calc(15 * var(--u)); margin-inline-start: calc(-20 * var(--u)) }
@@ -367,6 +395,6 @@ video { width: 100%; max-height: 75vh }
 }
 @media (forced-colors:active) {
   .canvas a,.poster-action { outline: 2px solid ButtonText }
-  .canvas, .topic-title img, .topic-toggle, .display-title img { background: white; forced-color-adjust: none }
+  .canvas, .topic-title img, .topic-toggle, .display-title img, .benefits-title img { background: white; forced-color-adjust: none }
   input[type=radio], input[type=radio]:checked { appearance: auto; border: 0; background: none }
 }

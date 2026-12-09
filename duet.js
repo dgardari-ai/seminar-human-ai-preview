@@ -9,13 +9,15 @@
   const spriteFolder = new URL('art/cover-motion/', document.currentScript.src);
   const scenes = [
     {name: 'denis', label: 'Перелистнуть страницу', width: 306, height: 660},
-    {name: 'ivan', label: 'Повторить жест Вани', width: 437, height: 676}
+    {name: 'ivan', label: 'Повторить жест Вани', width: 437, height: 676},
+    {name: 'robot', label: 'Подпрыгнуть с агентом', width: 224, height: 295, baseWidth: 224, baseHeight: 251,
+      left: 0, top: 44, columns: 5, frames: 21, duration: 820}
   ];
   const margin = 9;
   const columns = 6;
   const frames = 37;
   const duration = 1480;
-  const actors = scenes.map(art => {
+  const [denis, ivan, robot] = scenes.map(art => {
     const image = poster.querySelector(`img.${art.name}`);
     if (!image) return null;
     const layer = document.createElement('canvas');
@@ -31,7 +33,9 @@
     button.setAttribute('aria-label', art.label);
     return {image, art, layer, button, context: layer.getContext('2d'), atlas: null, loading: null, tick: 0, request: 0};
   });
-  if (actors.some(actor => !actor?.context)) return;
+  const people = [denis, ivan];
+  if (people.some(actor => !actor?.context)) return;
+  const actors = [...people];
 
   let showTimer = 0;
   let responseTimer = 0;
@@ -48,13 +52,19 @@
     const split = (boxes[0].right + boxes[1].left) / 2;
     for (const [index, actor] of actors.entries()) {
       const box = boxes[index];
-      const sx = box.width / actor.image.naturalWidth;
-      const sy = box.height / actor.image.naturalHeight;
-      place(actor.layer, box.left - parent.left - margin * sx, box.top - parent.top - margin * sy,
+      const sx = box.width / (actor.art.baseWidth ?? actor.image.naturalWidth);
+      const sy = box.height / (actor.art.baseHeight ?? actor.image.naturalHeight);
+      place(actor.layer, box.left - parent.left - (actor.art.left ?? margin) * sx,
+        box.top - parent.top - (actor.art.top ?? margin) * sy,
         actor.art.width * sx, actor.art.height * sy);
       actor.layer.style.transform = getComputedStyle(actor.image).transform;
-      const x = index ? split : box.left;
-      place(actor.button, x - parent.left, box.top - parent.top, (index ? box.right : split) - x, box.height);
+      if (actor === robot) {
+        place(actor.button, box.left - parent.left + box.width * .15,
+          box.top - parent.top + box.height * .03, box.width * .73, box.height * .94);
+      } else {
+        const x = index ? split : box.left;
+        place(actor.button, x - parent.left, box.top - parent.top, (index ? box.right : split) - x, box.height);
+      }
     }
   }
 
@@ -81,7 +91,8 @@
   function draw(actor, index) {
     const {context, atlas, art} = actor;
     context.clearRect(0, 0, art.width, art.height);
-    context.drawImage(atlas, (index % columns) * art.width, Math.floor(index / columns) * art.height,
+    const rowWidth = art.columns ?? columns;
+    context.drawImage(atlas, (index % rowWidth) * art.width, Math.floor(index / rowWidth) * art.height,
       art.width, art.height, 0, 0, art.width, art.height);
   }
 
@@ -91,11 +102,13 @@
     actor.layer.hidden = false;
     actor.image.classList.add('cover-acting-original');
     const started = performance.now();
+    const runningTime = actor.art.duration ?? duration;
+    const frameCount = actor.art.frames ?? frames;
     let last = 0;
     function tick(now) {
       const elapsed = Math.max(0, now - started);
-      if (elapsed >= duration) return restore(actor);
-      const index = Math.floor(elapsed / duration * (frames - 1));
+      if (elapsed >= runningTime) return restore(actor);
+      const index = Math.floor(elapsed / runningTime * (frameCount - 1));
       if (index !== last) { draw(actor, index); last = index; }
       actor.tick = requestAnimationFrame(tick);
     }
@@ -123,14 +136,21 @@
   }
 
   async function greet() {
-    await Promise.all(actors.map(load));
+    await Promise.all(people.map(load));
     if (desktop.matches || shown || !visible || document.hidden || reduced.matches) return;
     shown = true;
     act(actors[0]);
     responseTimer = setTimeout(() => act(actors[1]), 560);
   }
 
-  Promise.all(actors.map(actor => actor.image.decode())).then(() => {
+  function connect(actor) {
+    actor.button.addEventListener('pointerenter', event => {
+      if (desktop.matches && event.pointerType === 'mouse') activate(actor, true);
+    });
+    actor.button.addEventListener('click', () => activate(actor));
+  }
+
+  Promise.all(people.map(actor => actor.image.decode())).then(() => {
     for (const actor of actors) actor.image.after(actor.layer);
     actors[1].layer.after(...actors.map(actor => actor.button));
     layout();
@@ -143,12 +163,15 @@
       if (!entry.isIntersecting) rest();
     }, {threshold:[0,.4]});
     observer.observe(actors[1].image);
-    for (const actor of actors) {
-      actor.button.addEventListener('pointerenter', event => {
-        if (desktop.matches && event.pointerType === 'mouse') activate(actor, true);
-      });
-      actor.button.addEventListener('click', () => activate(actor));
-    }
+    people.forEach(connect);
+    if (robot?.context) robot.image.decode().then(() => {
+      actors.push(robot);
+      robot.image.after(robot.layer);
+      ivan.button.after(robot.button);
+      connect(robot);
+      layout();
+      if (visible && !reduced.matches) load(robot);
+    }, () => { /* The other characters stay available without the optional figure. */ });
     desktop.addEventListener('change', stopTimers);
     addEventListener('resize', layout);
     addEventListener('pagehide', rest);

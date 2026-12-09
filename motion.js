@@ -179,6 +179,7 @@
     const h1 = select('#title');
     watch(h1, [{node: h1, delay: 50, heading: true}]);
     watchOne('.canvas .desktop-caption', 0, true);
+    watchOne('.canvas .robot', 180);
     watchOne('.canvas .denis', 180);
     watchOne('.canvas .ivan', 255);
     watchOne('.canvas .label', 220);

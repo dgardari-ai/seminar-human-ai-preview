@@ -87,8 +87,14 @@ main { container-type: inline-size; --poster-units: 255.369 }
   color: var(--slate); font: bold 7cqw/1 Arial,sans-serif;
 }
 .canvas h1 { --x: 0; --y: 76; --w: var(--poster-units) }
-.canvas .denis { --x: 30.363; --y: 156.776; --w: 100.370; transform: scaleX(-1) }
-.canvas .ivan { --x: 103.803; --y: 190.187; --w: 121.199 }
+.canvas .robot {
+  --x: 3.06; --y: 293.296; --w: 75.726; --h: 83.498;
+  height: calc(100% * var(--h) / var(--poster-units));
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+.canvas .denis { --x: 49.822; --y: 161.258; --w: 98.279; transform: scaleX(-1) }
+.canvas .ivan { --x: 122.449; --y: 193.973; --w: 118.673 }
 .pill {
   display: inline-flex; min-height: 46px; padding: 9px 22px;
   align-items: center; justify-content: center; text-align: center;
@@ -258,10 +264,25 @@ main { container-type: inline-size; --poster-units: 255.369 }
 }
 .benefits-title img { display: block; width: min(100%, calc(195.3 * var(--u))); height: auto }
 .join { order: 4; margin-top: calc(29.3 * var(--u)); padding-bottom: calc(144.7 * var(--u)) }
-.participation-facts {
+.participation-facts,.participation-facts dl {
   display: grid;
   gap: calc(10.9 * var(--u));
-  margin: calc(15.45 * var(--u)) 0 0;
+  margin: 0;
+}
+.participation-facts { margin-top: calc(15.45 * var(--u)) }
+.participation-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: calc(7 * var(--u));
+  align-items: start;
+}
+.participation-options dl { grid-area: 1 / 1 }
+.participation-robot {
+  grid-area: 1 / 2;
+  width: calc(64.12 * var(--u));
+  height: auto;
+  margin-block-start: calc(10.91 * var(--u));
+  margin-inline-end: calc(6.984 * var(--u));
 }
 .participation-facts dd { margin: calc(8.5 * var(--u)) 0 0; white-space: pre-line }
 .participation-actions {
@@ -269,6 +290,9 @@ main { container-type: inline-size; --poster-units: 255.369 }
   gap: calc(13.55 * var(--u));
   margin-top: calc(25 * var(--u));
   justify-items: center;
+}
+@container (max-width: 359px) {
+  .participation-options dd { white-space: normal }
 }
 .explanation { text-wrap: balance }
 fieldset { border: 0; padding: 0; margin-bottom: 23px; min-width: 0 }
@@ -334,8 +358,9 @@ video { width: 100%; max-height: 75vh }
   .canvas .stamp,.canvas .label,.authors-portrait { display: none }
   .canvas .desktop-caption { display: block; --x: 75.7; --y: 77.4; --w: 159.9 }
   .canvas h1 { --x: 24.6; --y: 90.9; --w: 239.4 }
-  .canvas .denis { --x: 1.633; --y: 201.216; --w: 130.153 }
-  .canvas .ivan { --x: 96.861; --y: 244.537; --w: 157.161 }
+  .canvas .robot { --x: -32.521; --y: 390.816; --w: 87.459; --h: 96.435 }
+  .canvas .denis { --x: 19.875; --y: 208.599; --w: 127.243 }
+  .canvas .ivan { --x: 112.974; --y: 250.955; --w: 153.648 }
   .video { width: 100%; padding-inline: 0 }
 
   .program-column {
@@ -384,6 +409,17 @@ video { width: 100%; max-height: 75vh }
   .display-title img { margin-inline-start: auto; object-position: right center }
   .authors { margin-top: calc(15 * var(--u)); margin-inline-start: calc(-20 * var(--u)) }
   .join { margin-top: calc(16.7 * var(--u)) }
+  .participation-options {
+    grid-template-columns: auto minmax(0, 1fr);
+    width: min(100%, calc(211.774 * var(--u)));
+    margin-inline-start: auto;
+  }
+  .participation-options dl { grid-column: 2 }
+  .participation-robot {
+    grid-column: 1;
+    margin-inline: calc(6.984 * var(--u)) 0;
+    transform: scaleX(-1);
+  }
   .participation-actions { justify-items: end }
 }
 @media (hover:hover) {

@@ -13,17 +13,17 @@
 <meta property="og:url" content="https://dgardari-ai.github.io/seminar-human-ai-preview/">
 <meta property="og:title" content="Человек в эпоху ИИ">
 <meta property="og:description" content="Авторский семинар. Денис Гардари и Иван Трохин о природе искусственного интеллекта, человеческом мышлении и своей практике работы с ИИ. 22 декабря 2026, очно и онлайн.">
-<meta property="og:image" content="https://dgardari-ai.github.io/seminar-human-ai-preview/art/share-preview.png">
+<meta property="og:image" content="https://dgardari-ai.github.io/seminar-human-ai-preview/art/share-preview.png?v=2">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="882">
-<meta property="og:image:height" content="1252">
-<meta property="og:image:alt" content="Афиша семинара. Денис Гардари с книгой и Иван Трохин с ноутбуком.">
+<meta property="og:image:width" content="1446">
+<meta property="og:image:height" content="1164">
+<meta property="og:image:alt" content="Афиша семинара 22 декабря. Денис Гардари с книгой, Иван Трохин с ноутбуком и робот.">
 <link rel="icon" href="art/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 <link rel="stylesheet" href="motion.css?v=2">
 <script src="bridge.js"></script>
 <script defer src="app.js?v=4"></script>
-<script defer src="motion.js"></script>
+<script defer src="motion.js?v=2"></script>
 <script defer src="duet.js?v=2"></script>
 </head>
 <body id="top" data-url="https://dgardari-ai.github.io/seminar-human-ai-preview/">
@@ -40,6 +40,7 @@
         <span class="sr">Человек в эпоху ИИ</span>
         <picture><source media="(min-width: 880px)" srcset="art/desktop-title.svg"><img src="art/title.svg" alt=""></picture>
       </h1>
+      <img class="robot" src="art/poster-robot.webp" width="592" height="664" alt="">
       <img class="denis" src="art/denis-book.png" width="288" height="642" alt="" fetchpriority="high">
       <img class="ivan" src="art/ivan-laptop.png" width="419" height="658" alt="" fetchpriority="high">
       <a class="label" href="#join" aria-label="Авторский семинар — к вариантам участия"><img src="art/seminar.svg?v=3" alt=""></a>
@@ -170,14 +171,21 @@
       <span class="sr">Варианты участия</span>
       <picture><source media="(min-width: 880px)" srcset="art/desktop-participation.svg"><img src="art/section-participation.svg?v=3" alt=""></picture>
     </h2>
-    <dl class="participation-facts">
-      <div><dt><time datetime="2026-12-22" data-long-date="22 декабря 2026">22.12.2026</time></dt><dd><time datetime="2026-12-22T19:00:00+05:00">Вторник, 19.00 по Екатеринбургу</time></dd></div>
-      <div><dt>Очно</dt><dd>Галерея Гардари, Екатеринбург,
-ул. Азина 22/2</dd></div>
-      <div><dt>Онлайн</dt><dd>Трансляция семинара в вебинарной
-комнате, с модератором</dd></div>
-      <div><dt>Стоимость</dt><dd>5 000 рублей</dd></div>
-    </dl>
+    <div class="participation-facts">
+      <dl>
+        <div><dt><time datetime="2026-12-22" data-long-date="22 декабря 2026">22.12.2026</time></dt><dd><time datetime="2026-12-22T19:00:00+05:00">Вторник, 19.00 по Екатеринбургу</time></dd></div>
+        <div><dt>Очно</dt><dd>Галерея Гардари, Екатеринбург,
+ул.Азина 22/2</dd></div>
+      </dl>
+      <div class="participation-options">
+        <dl>
+          <div><dt>Онлайн</dt><dd>Трансляция семинара в
+вебинарной комнате</dd></div>
+          <div><dt>Стоимость</dt><dd>5 000 рублей</dd></div>
+        </dl>
+        <img class="participation-robot" src="art/participation-robot.webp" width="294" height="396" alt="" loading="lazy">
+      </div>
+    </div>
   </div>
   <div class="participation-actions">
     <button type="button" class="poster-action" data-compose="booking" aria-haspopup="dialog" hidden aria-label="Записаться"><img src="art/action-book.svg?v=3" alt=""></button>

@@ -90,7 +90,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
 }
 .canvas h1 { --x: 0; --y: 76; --w: var(--poster-units) }
 .canvas .robot {
-  --x: 3.06; --y: 293.296; --w: 75.726; --h: 83.498;
+  --x: 6.844; --y: 303.38; --w: 67.249; --h: 75.428;
   height: calc(100% * var(--h) / var(--poster-units));
   transform: scaleX(-1);
   pointer-events: none;
@@ -362,7 +362,7 @@ video { width: 100%; max-height: 75vh }
   .canvas .stamp,.canvas .label,.authors-portrait { display: none }
   .canvas .desktop-caption { display: block; --x: 75.7; --y: 77.4; --w: 159.9 }
   .canvas h1 { --x: 24.6; --y: 90.9; --w: 239.4 }
-  .canvas .robot { --x: -32.521; --y: 390.816; --w: 87.459; --h: 96.435 }
+  .canvas .robot { --x: -33.577; --y: 397.089; --w: 82.168; --h: 92.161 }
   .canvas .denis { --x: 19.875; --y: 208.599; --w: 127.243 }
   .canvas .ivan { --x: 112.974; --y: 250.955; --w: 153.648 }
   .video { width: 100%; padding-inline: 0 }

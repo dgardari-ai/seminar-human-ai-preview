@@ -10,7 +10,7 @@
   const scenes = [
     {name: 'denis', label: 'Перелистнуть страницу', width: 306, height: 660},
     {name: 'ivan', label: 'Повторить жест Вани', width: 437, height: 676},
-    {name: 'robot', label: 'Подпрыгнуть с агентом', width: 224, height: 295, baseWidth: 224, baseHeight: 251,
+    {name: 'robot', label: 'Подпрыгнуть с агентом', atlas: 'robot-action.webp?v=2', width: 224, height: 295, baseWidth: 224, baseHeight: 251,
       left: 0, top: 44, columns: 5, frames: 21, duration: 820}
   ];
   const margin = 9;
@@ -72,7 +72,7 @@
     if (!actor.loading) {
       const atlas = new Image();
       atlas.fetchPriority = 'low';
-      atlas.src = new URL(`${actor.art.name}-action.webp`, spriteFolder).href;
+      atlas.src = new URL(actor.art.atlas ?? `${actor.art.name}-action.webp`, spriteFolder).href;
       actor.loading = atlas.decode().then(() => {
         actor.atlas = atlas;
       }, () => { actor.loading = null; });

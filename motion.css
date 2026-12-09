@@ -30,3 +30,22 @@
   .motion-fold-layer { display: none }
   .motion-folding, .motion-waiting { opacity: 1 }
 }
+
+.canvas > .cover-action-frame { display: block; pointer-events: none }
+.canvas > .cover-action-frame[hidden] { display: none }
+.canvas > .cover-acting-original { visibility: hidden }
+.canvas > .cover-action-hit {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  z-index: 1;
+}
+.cover-action-hit:focus-visible { outline: 2px solid var(--slate); outline-offset: 3px }
+@media (prefers-reduced-motion: reduce) {
+  .canvas > .cover-action-hit, .canvas > .cover-action-frame { display: none }
+  .canvas > .cover-acting-original { visibility: visible }
+}

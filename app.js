@@ -88,7 +88,7 @@
       if (!form.reportValidity()) return;
       const greeting='Хочу участвовать '+form.elements.format.value+' в семинаре «'+title+'» '+day+
         '. Подскажите, пожалуйста, условия участия.';
-      show('Сообщение авторам','Для записи отправьте это сообщение авторам самостоятельно.',
+      show('Сообщение авторам',form.querySelector('.hint').textContent,
         [greeting,$('#question').value.trim()].filter(Boolean).join('\n\n'));
     };
     form.hidden=false;

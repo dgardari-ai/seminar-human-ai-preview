@@ -56,9 +56,10 @@ a,button,summary,input { touch-action: manipulation }
 .skip:focus { position: fixed; top: var(--top); left: 10px; padding: 12px; background: white; z-index: 3 }
 .wrap,.opening { width: min(100%, 560px); margin-inline: auto }
 .wrap { padding-inline: 8.3% }
+main { container-type: inline-size; --poster-units: 255.369 }
 
 /* The author positions the layers in one 255.369 pt wide field. */
-.opening { --poster-units: 255.369; --poster-depth: 434 }
+.opening { --poster-depth: 434 }
 .cover { min-width: 0 }
 .poster { position: relative; aspect-ratio: var(--poster-units) / var(--poster-depth) }
 .canvas { position: absolute; inset: 0 0 auto; aspect-ratio: 1; container-type: inline-size }
@@ -105,14 +106,24 @@ a,button,summary,input { touch-action: manipulation }
   --figure-width: 92.982;
   --figure-drop: 54.6;
   --figure-overhang: 12.415;
-  --figure-shape: url(art/question-human-figure.png);
+  --figure-shape: polygon(
+    100% 23.81%, 46% 23.81%, 37.11% 25.16%, 28.89% 28.55%, 28.22% 35.32%,
+    37.11% 40.74%, 24.67% 44.13%, 12.44% 56.32%, 14% 59.70%, 3.78% 63.77%,
+    7.33% 69.19%, 13.78% 71.89%, 20.89% 73.25%, 26.22% 77.31%, 16.89% 95.60%,
+    20.44% 96.28%, 63.33% 96.95%, 75.78% 97.63%, 80.67% 98.48%, 100% 98.48%
+  );
 }
 #mind {
   --question-width: 182.3;
   --figure-width: 112.321;
   --figure-drop: 72.46;
   --figure-overhang: 12.415;
-  --figure-shape: url(art/question-mind-figure.png);
+  --figure-shape: polygon(
+    100% 34.25%, 57.06% 34.25%, 47.03% 37.26%, 41.64% 43.28%, 47.77% 54.57%,
+    34.20% 57.58%, 31.04% 59.08%, 15.80% 77.89%, 5.95% 80.15%, 3.16% 85.42%,
+    7.25% 89.18%, 13.75% 91.44%, 27.51% 93.70%, 37.17% 94.45%, 44.42% 95.96%,
+    69.70% 96.71%, 74.91% 98.31%, 100% 98.31%
+  );
   --toggle-bottom: 3;
   margin-top: calc(16.2 * var(--u));
 }
@@ -121,7 +132,11 @@ a,button,summary,input { touch-action: manipulation }
   --figure-width: 97.106;
   --figure-drop: 38.14;
   --figure-overhang: 14.76;
-  --figure-shape: url(art/question-system-figure.png);
+  --figure-shape: polygon(
+    100% 19.23%, 44.81% 19.23%, 36.20% 22.35%, 32.05% 29.61%, 21.36% 30.64%,
+    5.04% 48.27%, 7.42% 54.50%, 10.98% 55.53%, 24.63% 56.57%, 27% 86.65%,
+    18.69% 95.98%, 19.29% 97.02%, 72.70% 97.80%, 100% 97.80%
+  );
   --toggle-bottom: 6.7;
 }
 .topic > summary { position: relative; display: block; list-style: none }
@@ -139,6 +154,10 @@ a,button,summary,input { touch-action: manipulation }
   font-size: max(.875rem, calc(10.779 * var(--u)));
   line-height: max(1.2em, calc(13 * var(--u)));
   white-space: pre-line;
+  overflow-wrap: normal;
+}
+@container (max-width: 345px) {
+  .topic-lead { white-space: normal; text-wrap: pretty }
 }
 .topic-toggle {
   position: absolute;
@@ -149,35 +168,42 @@ a,button,summary,input { touch-action: manipulation }
 }
 .topic[open] .topic-toggle { clip-path: inset(40% 0) }
 .answer { display: flow-root; padding-top: calc(14.5 * var(--u)) }
+/* The silhouette coordinates include the blank space above the illustration. */
 .topic-figure {
-  display: block;
   float: right;
   width: calc(var(--figure-width) * var(--u));
-  height: auto;
-  margin-block-start: calc(var(--figure-drop) * var(--u));
-  margin-inline: calc(7 * var(--u)) calc(-1 * var(--figure-overhang) * var(--u));
-  shape-outside: var(--figure-shape);
-  shape-image-threshold: .15;
+  padding-block-start: calc(var(--figure-drop) * var(--u));
+  margin-inline-end: calc(-1 * var(--figure-overhang) * var(--u));
+  shape-outside: var(--figure-shape) border-box;
   shape-margin: calc(5 * var(--u));
 }
+.topic-figure img { display: block; width: 100%; height: auto }
 .topic-points {
   margin: 0;
   padding-inline-start: calc(9.6 * var(--u));
-  list-style-type: decimal-leading-zero;
+  list-style: none;
   font-size: max(.875rem, calc(10.779 * var(--u)));
   font-weight: 600;
   line-height: max(1.09em, calc(11 * var(--u)));
+  overflow-wrap: normal;
 }
+.topic-points li { position: relative }
 .topic-points li + li { margin-top: calc(6.7 * var(--u)) }
-.topic-points li::marker {
-  content: counter(list-item, decimal-leading-zero) ' \2009';
+.topic-number {
+  position: absolute;
+  inset-inline-start: calc(-22.9 * var(--u));
+  inset-block-start: calc(.75 * var(--u));
   color: var(--slate);
-  font: 700 calc(12 * var(--u)) JetBrains Mono, ui-monospace, monospace;
+  font-family: JetBrains Mono, ui-monospace, monospace;
+  font-size: calc(12 * var(--u));
+  font-weight: 700;
+  white-space: nowrap;
 }
+.display-title { --u: calc(min(100cqw, 560px) / var(--poster-units)) }
 .display-title img {
   display: block;
   width: auto;
-  height: clamp(24px, 7.2vw, 42px);
+  height: calc(42 * var(--u));
   max-width: 100%;
   object-fit: contain;
   object-position: left center;
@@ -189,8 +215,9 @@ a,button,summary,input { touch-action: manipulation }
   margin: 0 auto clamp(26px, 6vw, 44px);
 }
 .authors { display: grid; gap: clamp(26px, 6vw, 42px) }
-.authors p { margin-top: .55em }
+.authors p { margin-top: .55em; text-wrap: balance; overflow-wrap: normal }
 .join h2 + p { margin-top: .9em; color: var(--slate) }
+.join .hint,.explanation { text-wrap: balance }
 .registration { margin-top: 24px }
 .join form { max-width: 570px; margin-top: 26px }
 fieldset { border: 0; padding: 0; margin-bottom: 23px; min-width: 0 }
@@ -236,18 +263,22 @@ video { width: 100%; max-height: 75vh }
   .wrap { padding-inline: 46px }
 }
 @media (min-width: 880px) {
+  main { --opening-gap: clamp(24px, 3.5vw, 58px) }
   .opening,.wrap { width: min(94%, 1080px) }
   .opening {
     --poster-width: clamp(375px, 48vh, 515px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(24px, 3.5vw, 58px);
+    column-gap: var(--opening-gap);
     align-items: start;
   }
   .poster { width: min(100%, var(--poster-width)); margin-inline: auto }
   .parts {
     --u: calc(min(100cqw, 440px) / var(--poster-units));
     padding-top: calc(var(--poster-width) * .14);
+  }
+  .display-title {
+    --u: calc(min((min(94cqw, 1080px) - var(--opening-gap)) / 2, 440px) / var(--poster-units));
   }
   .wrap { padding-inline: 4% }
   .block,.video { margin-top: 88px }
@@ -264,6 +295,6 @@ video { width: 100%; max-height: 75vh }
 }
 @media (forced-colors:active) {
   .canvas a { outline: 2px solid ButtonText }
-  .canvas, .topic-title img, .topic-toggle { background: white; forced-color-adjust: none }
+  .canvas, .topic-title img, .topic-toggle, .display-title img { background: white; forced-color-adjust: none }
   input[type=radio], input[type=radio]:checked { appearance: auto; border: 0; background: none }
 }

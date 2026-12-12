@@ -160,10 +160,11 @@ main { container-type: inline-size; --poster-units: 255.369 }
 }
 .topic > summary { position: relative; display: block; list-style: none }
 .topic > summary::-webkit-details-marker { display: none }
+.topic-title, .display-title, .benefits-title { --heading-unit: calc(.81 * var(--u)) }
 .topic-title { position: relative; color: var(--slate); font-size: clamp(26px, 6vw, 44px) }
 .topic-title img {
   display: block;
-  width: min(calc(var(--question-width) * var(--u)), 100%);
+  width: min(calc(var(--question-width) * var(--heading-unit)), 100%);
   height: auto;
 }
 .topic-lead {
@@ -225,7 +226,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
 .display-title img {
   display: block;
   width: auto;
-  height: calc(var(--section-title-height) * var(--u));
+  height: calc(var(--section-title-height) * var(--heading-unit));
   max-width: 100%;
   object-fit: contain;
   object-position: left center;
@@ -264,7 +265,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
     29.34% 97.13%, 100% 97.13%
   );
 }
-.benefits-title img { display: block; width: min(100%, calc(188.923 * var(--u))); height: auto }
+.benefits-title img { display: block; width: min(100%, calc(188.923 * var(--heading-unit))); height: auto }
 .join { order: 4; --section-title-height: 43.257; margin-top: calc(29.3 * var(--u)); padding-bottom: calc(144.7 * var(--u)) }
 .participation-facts,.participation-facts dl {
   display: grid;

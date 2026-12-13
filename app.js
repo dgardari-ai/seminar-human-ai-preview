@@ -3,7 +3,7 @@
   const $ = selector => document.querySelector(selector);
   const draft = $('#draft'), result = $('#result'), status = draft.querySelector('[role=status]');
   const compose = $('#compose'), form = compose.querySelector('form');
-  const format = form.querySelector('fieldset'), question = $('#question');
+  const question = $('#question');
   const share = draft.querySelector('.share'), copy = draft.querySelector('.copy');
   const title = $('h1').textContent.trim();
   const day = $('#join time').dataset.longDate;
@@ -83,32 +83,20 @@
     if (target) { target.tabIndex=-1; target.focus({preventScroll:true}); }
   });
 
-  for (const action of document.querySelectorAll('[data-compose]')) {
+  for (const action of document.querySelectorAll('[data-compose="booking"]')) {
     action.onclick=event=>{
       event.preventDefault();
-      const questionOnly = action.dataset.compose==='question';
-      $('#compose-title').textContent=questionOnly ? 'Задать вопрос' : 'Записаться';
-      format.hidden=questionOnly;
-      format.disabled=questionOnly;
-      question.required=questionOnly;
-      question.setCustomValidity('');
-      $('.optional-question').hidden=questionOnly;
       compose.showModal();
-      if (questionOnly) question.focus();
       signal();
     };
     action.hidden=false;
   }
-  question.oninput=()=>question.setCustomValidity('');
   form.onsubmit=event=>{
     event.preventDefault();
-    const note=question.value.trim();
-    if (question.required && !note) question.setCustomValidity('Введите вопрос.');
     if (!form.reportValidity()) return;
-    const greeting=question.required
-      ? 'Вопрос о семинаре «'+title+'» '+day+'.'
-      : 'Хочу участвовать '+form.elements.format.value+' в семинаре «'+title+'» '+day+
-        '. Подскажите, пожалуйста, как записаться.';
+    const note=question.value.trim();
+    const greeting='Хочу участвовать '+form.elements.format.value+' в семинаре «'+title+'» '+day+
+      '. Подскажите, пожалуйста, как записаться.';
     compose.close();
     show('Сообщение авторам','Скопируйте сообщение и отправьте его авторам.',
       [greeting,note].filter(Boolean).join('\n\n'));

@@ -266,7 +266,7 @@ main { container-type: inline-size; --poster-units: 255.369 }
   );
 }
 .benefits-title img { display: block; width: min(100%, calc(188.923 * var(--heading-unit))); height: auto }
-.join { order: 4; --section-title-height: 43.257; margin-top: calc(29.3 * var(--u)); padding-bottom: calc(144.7 * var(--u)) }
+.join { order: 4; --section-title-height: 43.257; margin-top: calc(29.3 * var(--u)); padding-bottom: calc(72 * var(--u)) }
 .participation-facts,.participation-facts dl {
   display: grid;
   gap: calc(10.9 * var(--u));
@@ -290,10 +290,27 @@ main { container-type: inline-size; --poster-units: 255.369 }
 .participation-facts dd { margin: calc(8.5 * var(--u)) 0 0; white-space: pre-line }
 .participation-actions {
   display: grid;
-  gap: calc(13.55 * var(--u));
+  grid-template-columns: minmax(0, 1fr);
   margin-top: calc(25 * var(--u));
   justify-items: center;
 }
+/* Affinity mobile field: each slice includes the white space above its artwork. */
+.mobile-scene, .mobile-signature {
+  display: block;
+  width: min(100cqw, 560px);
+  height: auto;
+}
+.mobile-signature-text {
+  margin-top: calc(17 * var(--u));
+  font-weight: 600;
+  color: var(--slate);
+  text-align: center;
+}
+@media (width < 880px) {
+  .participation-actions > .poster-action { inset-inline-start: calc(.528 * var(--u)) }
+  .participation-actions > .invite { inset-inline-start: calc(1.086 * var(--u)) }
+}
+.desktop-ending { display: none }
 @container (max-width: 359px) {
   .participation-options dd { white-space: normal }
 }
@@ -426,6 +443,38 @@ video { width: 100%; max-height: 75vh }
     transform: scaleX(-1);
   }
   .participation-actions { justify-items: end }
+  .participation-actions .invite, .mobile-scene, .mobile-signature { display: none }
+
+  /* Affinity: one field below both columns. Its origin is relative to the booking pill. */
+  .desktop-ending {
+    display: block;
+    grid-area: 3 / 1 / 4 / -1;
+    position: relative;
+    margin-block-start: calc(59.976 * var(--desktop-unit));
+    margin-inline-start: calc(16.788 * var(--desktop-unit));
+    width: calc(549.08 * var(--desktop-unit));
+    aspect-ratio: 534 / 274;
+  }
+  .desktop-ending > img {
+    position: absolute;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .ending-scene { top: 0 }
+  .ending-signature { bottom: 0 }
+  .desktop-ending .invite {
+    position: absolute;
+    left: calc(100% * 10.67 / 534);
+    top: calc(100% * 175.75 / 274);
+    width: calc(100% * 211.77 / 534);
+    aspect-ratio: 211.77 / 34.46;
+    background: var(--graphite);
+    color: white;
+    text-align: center;
+  }
 }
 @media (hover:hover) {
   .pill:hover { background: rgb(60 68 97 / 7%) }
